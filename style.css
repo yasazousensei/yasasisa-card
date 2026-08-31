@@ -262,22 +262,72 @@ a{
   line-height:1.85;
 }
 
-.mini-cta{
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  margin-top:14px;
-  padding:8px 15px;
-  border:1px solid #efcfd7;
-  border-radius:999px;
-  color:var(--pink-deep);
-  background:#fffafa;
-  font-size:10px;
-  font-weight:600;
+
+.purchase-list{
+  display:grid;
+  gap:10px;
+  margin-top:22px;
+  text-align:left;
 }
 
-.mini-cta span{
-  font-size:14px;
+.purchase-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 14px 14px 16px;
+  background:#fff;
+  border:1px solid #efd5dc;
+  border-radius:16px;
+  box-shadow:0 7px 20px rgba(170,87,110,.07);
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.purchase-item:hover{
+  transform:translateY(-1px);
+  background:#fffafb;
+  box-shadow:0 10px 24px rgba(170,87,110,.11);
+}
+
+.purchase-item > span{
+  flex:1;
+  min-width:0;
+}
+
+.purchase-item b{
+  display:block;
+  color:var(--pink-deep);
+  font-family:"Kiwi Maru","Noto Sans JP",sans-serif;
+  font-size:15px;
+  font-weight:500;
+}
+
+.purchase-item small{
+  display:block;
+  margin-top:2px;
+  color:#927b76;
+  font-size:10px;
+  line-height:1.6;
+}
+
+.purchase-item strong{
+  flex:0 0 auto;
+  color:var(--pink-deep);
+  font-size:13px;
+  white-space:nowrap;
+}
+
+.purchase-item i{
+  flex:0 0 auto;
+  color:var(--pink-deep);
+  font-size:17px;
+  font-style:normal;
+}
+
+.base-note{
+  margin:12px 0 0;
+  color:#9b8781;
+  font-size:10px;
+  text-align:center;
 }
 
 .scene{
@@ -524,49 +574,6 @@ footer small{
   font-size:9px;
 }
 
-.floating-buy{
-  position:fixed;
-  z-index:20;
-  left:50%;
-  bottom:13px;
-  width:min(calc(100% - 28px),430px);
-  transform:translate(-50%,calc(100px + env(safe-area-inset-bottom)));
-  opacity:0;
-  transition:transform .35s ease,opacity .35s ease;
-  pointer-events:none;
-}
-
-.floating-buy.is-visible{
-  transform:translate(-50%,0);
-  opacity:1;
-  pointer-events:auto;
-}
-
-.floating-buy a{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  min-height:49px;
-  padding:0 17px;
-  border:1px solid rgba(255,255,255,.55);
-  border-radius:999px;
-  color:#fff;
-  background:rgba(211,83,119,.95);
-  box-shadow:0 9px 28px rgba(120,65,80,.2);
-  backdrop-filter:blur(9px);
-  font-size:12px;
-  font-weight:700;
-}
-
-.floating-buy b{
-  font-size:13px;
-  font-weight:700;
-}
-
-.floating-buy span{
-  font-size:15px;
-}
 
 @media (min-width:700px){
   body{
@@ -587,5 +594,4 @@ footer small{
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .floating-buy{transition:none}
 }

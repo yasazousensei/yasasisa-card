@@ -1,11 +1,2 @@
-(() => {
-  const floating = document.getElementById("floatingBuy");
-  if (!floating) return;
-
-  const toggle = () => {
-    floating.classList.toggle("is-visible", window.scrollY > 520);
-  };
-
-  toggle();
-  window.addEventListener("scroll", toggle, { passive: true });
-})();
+// V5: no JavaScript is required for the core purchase flow.
+// Keeping this file makes the project structure easy to extend later.
